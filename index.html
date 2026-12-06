@@ -130,29 +130,6 @@
       z-index: -1;
     }
 
-    .emblem-wrap {
-      position: relative;
-      width: clamp(138px, 23vw, 216px);
-      aspect-ratio: 1;
-      display: grid;
-      place-items: center;
-    }
-    .emblem-wrap::before {
-      content: "";
-      position: absolute;
-      inset: -28%;
-      background: radial-gradient(circle at 50% 50%, rgba(207, 27, 38, 0.3), transparent 64%);
-      z-index: -1;
-      filter: blur(2px);
-    }
-    .emblem {
-      width: 100%;
-      height: 100%;
-      filter:
-        drop-shadow(6px 0 0 rgba(207, 27, 38, 0.55))
-        drop-shadow(-2px 2px 0 rgba(239, 230, 210, 0.1));
-    }
-
     .title-stack {
       --sep-x: clamp(3px, 0.9vw, 12px);
       --sep-y: clamp(1px, 0.35vw, 5px);
@@ -276,7 +253,6 @@
     }
 
     @media (max-height: 720px) and (min-width: 561px) {
-      .emblem-wrap { width: clamp(112px, 17vw, 160px); }
       .title .word, .dbl .word { font-size: clamp(2rem, 8.4vw, 5.2rem); }
       .hero { gap: 16px; }
     }
@@ -300,55 +276,6 @@
     </header>
 
     <main class="hero">
-      <div class="emblem-wrap">
-        <svg class="emblem" viewBox="0 0 200 200" role="img" aria-label="Estrella roja con hoz y martillo">
-          <defs>
-            <filter id="distress" x="-14%" y="-14%" width="128%" height="128%">
-              <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="9" result="noise" />
-              <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.4" xChannelSelector="R" yChannelSelector="G" />
-            </filter>
-          </defs>
-
-          <g filter="url(#distress)">
-            <polygon
-              points="100,4 122.34,69.26 191.31,70.34 136.14,111.74 156.43,177.66 100,138 43.57,177.66 63.86,111.74 8.69,70.34 77.66,69.26"
-              fill="#cf1b26"
-              stroke="#3d0509"
-              stroke-width="3"
-              stroke-linejoin="round"
-            />
-            <polygon
-              points="100,4 122.34,69.26 191.31,70.34 136.14,111.74 156.43,177.66 100,138 43.57,177.66 63.86,111.74 8.69,70.34 77.66,69.26"
-              fill="none"
-              stroke="rgba(239,230,210,0.22)"
-              stroke-width="1.1"
-              stroke-linejoin="round"
-              transform="translate(100 100) scale(0.88) translate(-100 -100)"
-            />
-
-            <path
-              d="M 118,58 C 55,70 48,135 122,152 C 78,140 72,80 118,58 Z"
-              fill="#efe6d2"
-              stroke="#3a2c1c"
-              stroke-width="1.2"
-              stroke-linejoin="round"
-            />
-            <rect x="114" y="146" width="10" height="44" rx="5"
-                  fill="#e4d8bf" stroke="#3a2c1c" stroke-width="1.2"
-                  transform="rotate(-34 119 150)" />
-
-            <g transform="rotate(42 100 105)">
-              <rect x="94" y="70" width="11" height="80" rx="4"
-                    fill="#e4d8bf" stroke="#3a2c1c" stroke-width="1.2" />
-              <rect x="73" y="55" width="53" height="19" rx="4"
-                    fill="#efe6d2" stroke="#3a2c1c" stroke-width="1.4" />
-              <rect x="73" y="55" width="14" height="19" rx="3"
-                    fill="#b9ad95" stroke="#3a2c1c" stroke-width="1" />
-            </g>
-          </g>
-        </svg>
-      </div>
-
       <div class="title-stack">
         <div class="dbl dbl--grey" aria-hidden="true">
           <span class="en">En</span>
